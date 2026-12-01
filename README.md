@@ -64,7 +64,7 @@ The Netlify deployment includes the React frontend and a Node.js API server at t
 
 Netlify Server requires Node.js 24 or later. Netlify Database provides the persistent PostgreSQL data store; the schema is defined in `frontend/netlify/database/migrations` and is provisioned when the site is linked to a Netlify Database-enabled project.
 
-Connect the repository to the existing Netlify site and enable Netlify Database. Netlify Server and Netlify Database availability depends on the site's plan and enabled features. Set `JWT_SECRET` as a site environment variable with Functions runtime access and at least 32 characters. To enable the forgot-password flow, also set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, and `MAIL_PASSWORD`. The production database starts empty; local H2 records are not copied automatically.
+Connect the repository to the existing Netlify site and enable Netlify Database. Netlify Server and Netlify Database availability depends on the site's plan and enabled features. You can set `JWT_SECRET` with at least 32 characters; when it is absent, the API derives a stable signing key from the Netlify Database connection. To enable the forgot-password flow, also set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, and `MAIL_PASSWORD`. The production database starts empty; local H2 records are not copied automatically.
 
 For local work against the Netlify server and database, use `npx netlify dev` from `frontend` after linking the site and enabling Netlify Database.
 

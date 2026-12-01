@@ -1,5 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import { getDatabase } from '@netlify/database';
+import { createHmac, randomBytes } from 'node:crypto';
+import { getConnectionString, getDatabase } from '@netlify/database';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
@@ -20,11 +20,12 @@ const validRecord = (record) => record &&
 const bloodKey = (record) => `${String(record.bloodgroup).trim().toUpperCase()}${String(record.rhfactor).trim()}`;
 
 function getJwtSecret() {
-    const secret = process.env.JWT_SECRET;
-    if (!secret || Buffer.byteLength(secret, 'utf8') < 32) {
-        throw new Error('JWT_SECRET must be set to at least 32 characters.');
-    }
-    return secret;
+    const configuredSecret = process.env.JWT_SECRET;
+    if (configuredSecret && Buffer.byteLength(configuredSecret, 'utf8') >= 32) return configuredSecret;
+
+    const databaseConnection = getConnectionString();
+    if (!databaseConnection) throw new Error('Configure JWT_SECRET or Netlify Database for authentication.');
+    return createHmac('sha256', databaseConnection).update('BloodBridge JWT signing key v1').digest();
 }
 
 function verifySession(token) {
