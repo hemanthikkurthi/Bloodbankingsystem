@@ -58,6 +58,16 @@ npm run dev
 
 The frontend starts at `http://localhost:5173` and proxies API requests to the backend.
 
+## Deploy to Netlify
+
+The Netlify deployment includes the React frontend and a Node.js API server at the existing `/users`, `/donors`, `/menus`, and `/requests` routes. The original Spring Boot backend remains available for local development.
+
+Netlify Server requires Node.js 24 or later. Netlify Database provides the persistent PostgreSQL data store; the schema is defined in `frontend/netlify/database/migrations` and is provisioned when the site is linked to a Netlify Database-enabled project.
+
+Connect the repository to the existing Netlify site and enable Netlify Database. Netlify Server and Netlify Database availability depends on the site's plan and enabled features. Set `JWT_SECRET` as a site environment variable with Functions runtime access and at least 32 characters. To enable the forgot-password flow, also set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, and `MAIL_PASSWORD`. The production database starts empty; local H2 records are not copied automatically.
+
+For local work against the Netlify server and database, use `npx netlify dev` from `frontend` after linking the site and enabling Netlify Database.
+
 ## Validation
 
 ```powershell

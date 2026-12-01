@@ -7,6 +7,9 @@ backend/target/
 backend/data/
 backend/*.log
 
+# Netlify CLI's local site link
+.netlify/
+
 # Local environment and IDE files
 .env
 .env.*
