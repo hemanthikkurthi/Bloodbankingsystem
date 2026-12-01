@@ -1,239 +1,76 @@
-\# Blood Banking System
+# BloodBridge
 
+BloodBridge is a full-stack blood banking system created and maintained by **Hemanth Ikkurthi**. It connects donor management, blood inventory, and blood request workflows in one clean workspace.
 
+## Features
 
-A full-stack blood banking application combining a \*\*Java Spring Boot backend\*\* with a \*\*React frontend built using Vite\*\*.
+- Donor registration and management
+- Blood inventory tracking across all blood groups
+- Blood request creation, acceptance, and fulfillment status
+- Role-based workspace navigation
+- JWT-based sign-in and account registration
+- Responsive React interface for desktop and mobile
 
+## Technology
 
+- **Frontend:** React, Vite, JavaScript, CSS
+- **Backend:** Java 21, Spring Boot, Spring Data JPA, Maven
+- **Database:** H2 for local development or MySQL for deployment
 
-The application is organized as a monorepo to keep the frontend and backend in one repository.
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-BloodBankingSystem/
-
-├── backend/
-
-│   ├── src/
-
-│   ├── pom.xml
-
-│   └── mvnw
-
-│
-
-├── frontend/
-
-│   ├── src/
-
-│   ├── public/
-
-│   ├── package.json
-
-│   └── vite.config.js
-
-│
-
+BloodBankingSystem-main/
+├── backend/       Spring Boot REST API
+├── frontend/      React and Vite application
 └── README.md
-
 ```
 
+## Run Locally
 
+### Backend
 
-\## Technology Stack
-
-
-
-\### Backend
-
-\- Java
-
-\- Spring Boot
-
-\- Maven
-
-\- Spring Data JPA
-
-\- REST APIs
-
-
-
-\### Frontend
-
-\- React
-
-\- JavaScript
-
-\- Vite
-
-\- HTML and CSS
-
-
-
-\## Application Features
-
-
-
-The source project describes the following functionality:
-
-
-
-\- Donor registration and management
-
-\- Donor search and filtering
-
-\- Blood request management
-
-\- Blood inventory management
-
-\- User and role management
-
-\- Dashboard and administrative features
-
-
-
-\*Feature availability and end-to-end functionality are yet to be verified.\*
-
-
-
-\## Getting Started
-
-
-
-\### Prerequisites
-
-
-
-\- Java Development Kit (JDK)
-
-\- Node.js and npm
-
-\- Git
-
-
-
-\### Backend Setup
-
-
-
-Navigate to the backend directory:
-
-
-
-```bash
-
-cd backend
-
-```
-
-
-
-Run the application using the Maven wrapper:
-
-
-
-\*\*Windows:\*\*
+Java 21 is required. The default configuration uses a local H2 database, so no database server is required for development.
 
 ```powershell
-
-.\\mvnw.cmd spring-boot:run
-
+cd backend
+.\mvnw.cmd spring-boot:run
 ```
 
+The API starts at `http://localhost:8080`.
 
+To use MySQL instead, set these environment variables before starting the backend:
 
-\*\*Linux/macOS:\*\*
-
-```bash
-
-./mvnw spring-boot:run
-
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/blood?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC"
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "your-password"
+$env:JWT_SECRET = "a-development-secret-with-at-least-32-characters"
 ```
 
+### Frontend
 
-
-\### Frontend Setup
-
-
-
-Open another terminal and navigate to the frontend directory:
-
-
-
-```bash
-
+```powershell
 cd frontend
-
-```
-
-
-
-Install dependencies:
-
-
-
-```bash
-
 npm install
-
-```
-
-
-
-Start the development server:
-
-
-
-```bash
-
 npm run dev
-
 ```
 
+The frontend starts at `http://localhost:5173` and proxies API requests to the backend.
 
+## Validation
 
-Follow the local URL printed by Vite.
+```powershell
+cd frontend
+npm run lint
+npm run build
 
+cd ..\backend
+.\mvnw.cmd test
+```
 
+## Author
 
-\## Repository Organization
+**Hemanth Ikkurthi**
 
-
-
-This repository brings together two separately maintained source repositories:
-
-
-
-\- Backend: https://github.com/Gnaneswar-S/BloodBankingSystem-Backend
-
-\- Frontend: https://github.com/Gnaneswar-S/BloodBankingSystem-frontend
-
-
-
-The code is retained in separate directories to preserve the original application structure.
-
-
-\## Attribution
-
-
-
-The backend and frontend source code were obtained from the separately maintained repositories linked above and combined for organizational and learning purposes. Original authorship, licensing, and applicable attribution requirements should be respected.
-
-
-
-Further development and modifications should be documented separately.
-
-
-
-\---
-
-
-
-\*\*Repository:\*\* https://github.com/Gnaneswar-S/BloodBankingSystem
-
+GitHub: [@hemanthikkurthi](https://github.com/hemanthikkurthi)
